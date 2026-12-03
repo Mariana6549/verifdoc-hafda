@@ -1,0 +1,40 @@
+{
+  "groupe": 6,
+  "binome": [
+    {
+      "nom": "Mariana HAFDA",
+      "emails_git": [
+        "mariana.hafda@ensta.fr"
+      ],
+      "compte": "Mariana6549"
+    }
+  ],
+  "bibliotheque": "simpy",
+  "version_bibliotheque": "4.1.2",
+  "modeles": [
+    {
+      "role": "generation",
+      "nom": "qwen3:1.7b",
+      "source": "Ollama",
+      "quantification": "Q4_K_M",
+      "licence": "Apache-2.0",
+      "ouverture": "poids ouverts"
+    },
+    {
+      "role": "encodeur",
+      "nom": "intfloat/multilingual-e5-small",
+      "source": "Hugging Face",
+      "licence": "MIT",
+      "ouverture": "poids ouverts"
+    },
+    {
+      "role": "lora",
+      "nom": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "source": "Hugging Face",
+      "licence": "Apache-2.0",
+      "ouverture": "poids ouverts, données et code d entraînement publiés"
+    }
+  ],
+  "materiel": "PC portable, Intel Core i5-8350U, 8 Go RAM, Windows 11 Pro, sans GPU",
+  "reproduction": "python scripts/reproduire.py --rapide"
+}
