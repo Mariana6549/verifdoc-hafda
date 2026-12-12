@@ -9,7 +9,8 @@ Le script peut être arrêté (Ctrl+C) et relancé : il reprend là où il s'est
 
 Usage :
     python scripts/decodage.py --test              # 1 tâche, 1 essai : mesure le temps
-    python scripts/decodage.py --essais 5          # expérience complète
+    python scripts/decodage.py --essais 3          # expérience complète
+    python scripts/decodage.py --modele qwen3:1.7b-q8_0 --nom qwen3-1.7b_q8 --temperatures 0.3 --essais 3
 """
 import argparse
 import json
@@ -30,9 +31,9 @@ SYSTEME = ("Tu es un assistant qui écrit du code Python. Réponds uniquement av
            "complet dans un seul bloc ```python, sans explication.")
 
 
-def demander(enonce, temperature, graine, max_tokens):
+def demander(modele, enonce, temperature, graine, max_tokens):
     corps = {
-        "model": MODELE, "stream": False, "think": False,
+        "model": modele, "stream": False, "think": False,
         "messages": [{"role": "system", "content": SYSTEME},
                      {"role": "user", "content": enonce}],
         "options": {"temperature": temperature, "seed": graine, "num_predict": max_tokens},
@@ -55,6 +56,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--essais", type=int, default=5)
     ap.add_argument("--max-tokens", type=int, default=400)
+    ap.add_argument("--modele", default=MODELE, help="nom Ollama du modèle")
+    ap.add_argument("--nom", default=NOM_COURT, help="nom court utilisé dans le champ config")
+    ap.add_argument("--temperatures", type=float, nargs="+", default=TEMPERATURES)
     ap.add_argument("--test", action="store_true", help="1 tâche, 1 essai, sans écrire de résultat")
     ap.add_argument("--sortie", default="resultats/taches.jsonl")
     a = ap.parse_args()
@@ -72,21 +76,21 @@ def main():
 
     travail = []
     for essai in range(1, a.essais + 1):          # essai au plus loin : une interruption
-        for temp in TEMPERATURES:                 # garde toutes les températures représentées
+        for temp in a.temperatures:               # garde toutes les températures représentées
             if temp == 0.0 and essai > 1:         # à 0 la sortie est déterministe : 1 seul essai
                 continue
             for t in taches:
-                config = f"{NOM_COURT}_t{temp}"
+                config = f"{a.nom}_t{temp}"
                 if (config, t["id"], essai) not in faits:
                     travail.append((config, temp, essai, t))
     print(f"{len(travail)} générations à faire.")
 
     for i, (config, temp, essai, t) in enumerate(travail, 1):
         debut = time.time()
-        sortie = demander(t["enonce"], temp, essai, a.max_tokens)
+        sortie = demander(a.modele, t["enonce"], temp, essai, a.max_tokens)
         latence = round(time.time() - debut, 1)
         code = extraire_code(sortie)
-        reussi = executer_test(code, t["tests"], 10)
+        reussi = executer_test(code, t["tests"], 20)
         ligne = {"tid": t["id"], "config": config, "essai": essai, "code": code,
                  "reussi": reussi, "etapes": 1, "latence_s": latence, "bloque": False}
         print(f"[{i}/{len(travail)}] {config} {t['id']} essai {essai} : "
