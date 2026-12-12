@@ -1,0 +1,6 @@
+{"modele": "qwen3", "texte": "documentation_anglais", "nb_tokens": 5871, "nb_mots": 3663, "nb_caracteres": 25905, "tokens_par_mot": 1.603, "tokens_par_caractere": 0.2266}
+{"modele": "qwen3", "texte": "questions_francais", "nb_tokens": 605, "nb_mots": 414, "nb_caracteres": 2592, "tokens_par_mot": 1.461, "tokens_par_caractere": 0.2334}
+{"modele": "qwen3", "texte": "code_python", "nb_tokens": 2193, "nb_mots": 800, "nb_caracteres": 8041, "tokens_par_mot": 2.741, "tokens_par_caractere": 0.2727}
+{"modele": "smollm2", "texte": "documentation_anglais", "nb_tokens": 6518, "nb_mots": 3663, "nb_caracteres": 25905, "tokens_par_mot": 1.779, "tokens_par_caractere": 0.2516}
+{"modele": "smollm2", "texte": "questions_francais", "nb_tokens": 812, "nb_mots": 414, "nb_caracteres": 2592, "tokens_par_mot": 1.961, "tokens_par_caractere": 0.3133}
+{"modele": "smollm2", "texte": "code_python", "nb_tokens": 2666, "nb_mots": 800, "nb_caracteres": 8041, "tokens_par_mot": 3.333, "tokens_par_caractere": 0.3316}

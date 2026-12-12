@@ -20,5 +20,5 @@
 
 \- 25 707 caractères
 
-\- Tokens : à compléter après la tokenisation (lot 2)
+\- Tokens : 5 871 (tokenizer Qwen3) ; 6 518 (tokenizer SmolLM2)
 

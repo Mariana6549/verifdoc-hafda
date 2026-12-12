@@ -1,0 +1,4 @@
+{"modele": "qwen3", "cas": "5 passages mediane", "tokens_passages": 205, "tokens_prompt": 372, "fenetre_contexte": 40960, "part_fenetre_pct": 0.91}
+{"modele": "qwen3", "cas": "5 plus longs passages", "tokens_passages": 1288, "tokens_prompt": 1455, "fenetre_contexte": 40960, "part_fenetre_pct": 3.55}
+{"modele": "smollm2", "cas": "5 passages mediane", "tokens_passages": 220, "tokens_prompt": 392, "fenetre_contexte": 8192, "part_fenetre_pct": 4.79}
+{"modele": "smollm2", "cas": "5 plus longs passages", "tokens_passages": 1383, "tokens_prompt": 1555, "fenetre_contexte": 8192, "part_fenetre_pct": 18.98}

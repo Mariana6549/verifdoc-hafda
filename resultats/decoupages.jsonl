@@ -1,0 +1,16 @@
+{"modele": "qwen3", "exemple": "simpy.PriorityResource", "nb_tokens": 4, "morceaux": ["sim", "py", ".Priority", "Resource"]}
+{"modele": "qwen3", "exemple": "Environment.all_of", "nb_tokens": 3, "morceaux": ["Environment", ".all", "_of"]}
+{"modele": "qwen3", "exemple": "is_alive", "nb_tokens": 2, "morceaux": ["is", "_alive"]}
+{"modele": "qwen3", "exemple": "start_delayed", "nb_tokens": 3, "morceaux": ["start", "_delay", "ed"]}
+{"modele": "qwen3", "exemple": "env.timeout(5)", "nb_tokens": 5, "morceaux": ["env", ".timeout", "(", "5", ")"]}
+{"modele": "qwen3", "exemple": "yield req | env.timeout(5)", "nb_tokens": 8, "morceaux": ["yield", "Ġreq", "Ġ|", "Ġenv", ".timeout", "(", "5", ")"]}
+{"modele": "qwen3", "exemple": "RuntimeError", "nb_tokens": 2, "morceaux": ["Runtime", "Error"]}
+{"modele": "qwen3", "exemple": "5 unités de temps", "nb_tokens": 5, "morceaux": ["5", "Ġunit", "Ã©s", "Ġde", "Ġtemps"]}
+{"modele": "smollm2", "exemple": "simpy.PriorityResource", "nb_tokens": 6, "morceaux": ["sim", "py", ".", "Prior", "ity", "Resource"]}
+{"modele": "smollm2", "exemple": "Environment.all_of", "nb_tokens": 5, "morceaux": ["Environment", ".", "all", "_", "of"]}
+{"modele": "smollm2", "exemple": "is_alive", "nb_tokens": 3, "morceaux": ["is", "_", "alive"]}
+{"modele": "smollm2", "exemple": "start_delayed", "nb_tokens": 4, "morceaux": ["start", "_", "delay", "ed"]}
+{"modele": "smollm2", "exemple": "env.timeout(5)", "nb_tokens": 6, "morceaux": ["env", ".", "timeout", "(", "5", ")"]}
+{"modele": "smollm2", "exemple": "yield req | env.timeout(5)", "nb_tokens": 9, "morceaux": ["yield", "Ġreq", "Ġ|", "Ġenv", ".", "timeout", "(", "5", ")"]}
+{"modele": "smollm2", "exemple": "RuntimeError", "nb_tokens": 2, "morceaux": ["Runtime", "Error"]}
+{"modele": "smollm2", "exemple": "5 unités de temps", "nb_tokens": 6, "morceaux": ["5", "Ġunit", "Ã©s", "Ġde", "Ġtem", "ps"]}
