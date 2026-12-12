@@ -1,3 +1,4 @@
 ﻿simpy==4.1.2
 transformers==5.27.1
 torch==2.15.0
+matplotlib==3.11.2

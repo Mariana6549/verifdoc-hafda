@@ -1,0 +1,21 @@
+{
+ "modele": "HuggingFaceTB/SmolLM2-360M-Instruct",
+ "r": 8,
+ "alpha": 16,
+ "lr": 0.0002,
+ "epoques": 3,
+ "batch": 4,
+ "modules": [
+  "q_proj",
+  "k_proj",
+  "v_proj",
+  "o_proj"
+ ],
+ "formule_params": 1638400,
+ "params_entraines": 1638400,
+ "params_total": 363459520,
+ "perte_test_avant": 1.0810176054636638,
+ "perte_test_apres": 0.10827916512886683,
+ "duree_s": 69,
+ "graine": 42
+}
