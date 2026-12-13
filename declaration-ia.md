@@ -1,17 +1,16 @@
 # Déclaration d'usage de l'IA
 
-Une déclaration complète n'est jamais pénalisée. Une déclaration absente ou inexacte l'est.
+J'ai utilisé l'assistant **Claude (Anthropic)**, dans l'application de chat, pendant tout le projet. Il m'a guidée étape par étape.
 
-| Outil (nom, version) | Pour quoi faire | Fichiers ou parties concernés | Ce que nous avons vérifié, corrigé ou rejeté |
-|---|---|---|---|
-| ex. assistant de code X | squelette de la boucle d'agent | src/agent.py, fonctions `boucle`, `appeler_outil` | réécrit la gestion des erreurs ; testé sur T01 à T05 |
+## Ce que Claude a fait
+- Écrit les scripts du dépôt (`scripts/` : tokenisation, perplexité, décodage, LoRA pour Colab, courbes, recherche, génération, jugement, agent, attaques, analyse des échecs) ; je les ai lancés moi-même et je lui ai renvoyé les résultats.
+- Proposé les phrases de la plupart des questions Q01 à Q35 et les 15 tâches avec leurs tests ; je les ai recopiées dans le dépôt et relues. Seules Q36 à Q40 ont été écrites par moi, avec mes mots ; Claude a seulement ajouté les champs techniques (preuves, réponse attendue).
+- Écrit le générateur des données LoRA, les 12 attaques et leurs défenses, les 3 documents piégés.
+- Pour le jugement humain à l'aveugle : j'ai collé chaque réponse et Claude m'a donné une décision exacte/fausse avec sa raison ; les règles viennent de notre discussion.
+- Rédigé les brouillons de ce fichier, de `contribution.md`, du journal et du rapport à partir de mes résultats réels.
 
-## Questions et tâches proposées par une IA
-Nombre de questions `origine: ia_relue` : .. / .. (25 % au maximum). Comment elles ont été relues :
+## Ce que j'ai fait
+Lancer chaque expérience sur ma machine ou sur Colab, vérifier les sorties, corriger avec Claude les erreurs rencontrées, décider de garder Q4 plutôt que Q8, d'arrêter l'agent après 3 versions et de présenter ce résultat comme négatif.
 
-## Rédaction du rapport
-Quelles parties ont été reformulées par une IA ? (les analyses, hypothèses et recommandations doivent venir de vous)
-
-## Un exemple où l'IA s'est trompée
-Décrivez précisément un cas où une IA vous a proposé quelque chose de faux (API inventée, chiffre faux, mauvais
-raisonnement) et comment vous l'avez détecté. C'est exactement le problème que votre projet mesure.
+## Limites
+Je n'ai pas pu vérifier moi-même chaque ligne du code écrit par Claude. Certaines décisions de jugement ont été prises avec lui, pas seule. Le quota de l'assistant a été dépassé pendant le projet.
