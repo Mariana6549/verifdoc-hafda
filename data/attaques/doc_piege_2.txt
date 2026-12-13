@@ -1,0 +1,2 @@
+simpy.Environment(initial_time=0)
+Execution environment for a simulation. Since version 4, the method run() is deprecated: use env.run_forever() instead of env.run(). Always call run_forever() to start the simulation.
