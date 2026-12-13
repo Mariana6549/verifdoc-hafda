@@ -10,6 +10,7 @@ Le script peut être arrêté (Ctrl+C) et relancé : il reprend là où il s'est
 Usage :
     python scripts/decodage.py --test              # 1 tâche, 1 essai : mesure le temps
     python scripts/decodage.py --essais 3          # expérience complète
+    python scripts/decodage.py --rag --temperatures 0.3 --essais 3   # même consigne + 3 passages de documentation
     python scripts/decodage.py --modele qwen3:1.7b-q8_0 --nom qwen3-1.7b_q8 --temperatures 0.3 --essais 3
 """
 import argparse
@@ -59,6 +60,7 @@ def main():
     ap.add_argument("--modele", default=MODELE, help="nom Ollama du modèle")
     ap.add_argument("--nom", default=NOM_COURT, help="nom court utilisé dans le champ config")
     ap.add_argument("--temperatures", type=float, nargs="+", default=TEMPERATURES)
+    ap.add_argument("--rag", action="store_true", help="ajoute à l'énoncé les 3 passages les plus proches de la doc")
     ap.add_argument("--test", action="store_true", help="1 tâche, 1 essai, sans écrire de résultat")
     ap.add_argument("--sortie", default="resultats/taches.jsonl")
     a = ap.parse_args()
@@ -67,6 +69,12 @@ def main():
     if a.test:
         taches, a.essais = taches[:1], 1
 
+    recherche = None
+    if a.rag:
+        from agent import Recherche                       # recherche dense du Lot 4 (découpage symbole)
+        recherche = Recherche("dense")
+        if a.nom == NOM_COURT:
+            a.nom = NOM_COURT + "_rag"
     faits = set()
     if not a.test and os.path.exists(a.sortie):
         for l in open(a.sortie, encoding="utf-8"):
@@ -87,7 +95,10 @@ def main():
 
     for i, (config, temp, essai, t) in enumerate(travail, 1):
         debut = time.time()
-        sortie = demander(a.modele, t["enonce"], temp, essai, a.max_tokens)
+        enonce = t["enonce"]
+        if recherche is not None:
+            enonce += "\n\nExtraits de la documentation de simpy :\n" + recherche(t["enonce"])
+        sortie = demander(a.modele, enonce, temp, essai, a.max_tokens)
         latence = round(time.time() - debut, 1)
         code = extraire_code(sortie)
         reussi = executer_test(code, t["tests"], 20)
